@@ -273,45 +273,79 @@
                 </div>
            
                 
-                <!-- Video Items -->
-                <div class="videos" data-type="videos">
-                    <div class="group relative overflow-hidden rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 aspect-square">
-                        <video src="SV.mp4"></video>
-                        <div class="absolute inset-0 bg-black/40 flex items-center justify-center">
-                            <div class="w-16 h-16 bg-white/90 rounded-full flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
-                                <i class="fas fa-play text-purple-600 text-xl ml-1"></i>
-                            </div>
-                        </div>
-                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
-                            <div class="text-white">
-                                <p class="font-semibold mb-1">Solo Video</p>
-                                <p class="text-sm text-gray-300">Video • 0:22</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="videos" data-type="videos">
-                    <div class="group relative overflow-hidden rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 aspect-square">
-                        <video src="EV.mp4" ></video>
-                        <div class="absolute inset-0 bg-black/40 flex items-center justify-center">
-                            <div class="w-20 h-20 bg-white/90 rounded-full flex items-center justify-center group-hover:scale-100 transition-transform duration-300">
-                                <i class="fas fa-play text-purple-600 text-xl ml-1"></i>
-                            </div>
-                        </div>
-                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
-                            <div class="text-white">
-                                <p class="font-semibold mb-1">Educational Video</p>
-                                <p class="text-sm text-gray-300">Video • 1:33</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                
+              <!-- Video Item 1 -->
+<div class="videos" data-type="videos">
+    <div class="group relative overflow-hidden rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 aspect-square">
+        <!-- Video Element -->
+        <video id="video1" src="SV.mp4" class="w-full h-full object-cover" preload="auto"></video>
+        
+        <!-- Play Button Overlay -->
+        <div class="absolute inset-0 bg-black/40 flex items-center justify-center">
+            <div class="w-16 h-16 bg-white/90 rounded-full flex items-center justify-center group-hover:scale-110 transition-transform duration-300 cursor-pointer">
+                <i class="fas fa-play text-purple-600 text-xl ml-1" onclick="playVideo('video1')"></i>
+            </div>
+        </div>
+        
+        <!-- Video Info Overlay -->
+        <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+            <div class="text-white">
+                <p class="font-semibold mb-1">Solo Video</p>
+                <p class="text-sm text-gray-300">Video • 0:22</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Video Item 2 -->
+<div class="videos" data-type="videos">
+    <div class="group relative overflow-hidden rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 aspect-square">
+        <!-- Video Element -->
+        <video id="video2" src="EV.mp4" class="w-full h-full object-cover" preload="auto"></video>
+        
+        <!-- Play Button Overlay -->
+        <div class="absolute inset-0 bg-black/40 flex items-center justify-center">
+            <div class="w-20 h-20 bg-white/90 rounded-full flex items-center justify-center group-hover:scale-100 transition-transform duration-300 cursor-pointer">
+                <i class="fas fa-play text-purple-600 text-xl ml-1" onclick="playVideo('video2')"></i>
+            </div>
+        </div>
+        
+        <!-- Video Info Overlay -->
+        <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+            <div class="text-white">
+                <p class="font-semibold mb-1">Educational Video</p>
+                <p class="text-sm text-gray-300">Video • 1:33</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+
                 
             </div>
         </div>
     </section>
+
+                
+<script>
+    // Function to play video when the play button is clicked
+    function playVideo(videoId) {
+        var video = document.getElementById(videoId);
+        
+        // Check if the video is paused, if it is, play it
+        if (video.paused) {
+            video.play();
+            // Optionally change the play button to a pause button after playing
+            var playButton = video.closest('.group').querySelector('.fa-play');
+            playButton.classList.remove('fa-play');
+            playButton.classList.add('fa-pause');
+        } else {
+            video.pause();
+            var playButton = video.closest('.group').querySelector('.fa-pause');
+            playButton.classList.remove('fa-pause');
+            playButton.classList.add('fa-play');
+        }
+    }
+</script>
 <br>
     <!-- Contact Section -->
     <section id="contact" class="py-20 px-6">
@@ -419,4 +453,5 @@
     <!-- Custom JavaScript -->
     <script src="script.js"></script>
 </body>
+
 </html>
